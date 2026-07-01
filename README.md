@@ -1,309 +1,339 @@
-# 💬 ChatSphere — Real-Time One-to-One Chat Application
-
 <div align="center">
 
-![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge\&logo=react)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-green?style=for-the-badge\&logo=node.js)
-![Express](https://img.shields.io/badge/Express.js-API-black?style=for-the-badge\&logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-green?style=for-the-badge\&logo=mongodb)
-![Socket.io](https://img.shields.io/badge/Socket.io-Real--Time-black?style=for-the-badge\&logo=socket.io)
-![JWT](https://img.shields.io/badge/Auth-JWT-orange?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+<br />
 
-### 🚀 Full-Stack Real-Time Chat Application built with the MERN Stack + Socket.io
+```
+ ██████╗██╗  ██╗ █████╗ ████████╗███████╗██████╗ ██╗  ██╗███████╗██████╗ ███████╗
+██╔════╝██║  ██║██╔══██╗╚══██╔══╝██╔════╝██╔══██╗██║  ██║██╔════╝██╔══██╗██╔════╝
+██║     ███████║███████║   ██║   ███████╗██████╔╝███████║█████╗  ██████╔╝█████╗  
+██║     ██╔══██║██╔══██║   ██║   ╚════██║██╔═══╝ ██╔══██║██╔══╝  ██╔══██╗██╔══╝  
+╚██████╗██║  ██║██║  ██║   ██║   ███████║██║     ██║  ██║███████╗██║  ██║███████╗
+ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝
+```
 
-*Instant messaging • Live presence • Typing indicators • JWT authentication • Responsive UI*
+**Real-time one-to-one chat. Built from scratch on the MERN stack.**
+
+<br />
+
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4.x-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Socket.io](https://img.shields.io/badge/Socket.io-4.x-010101?style=for-the-badge&logo=socket.io&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Auth-FB015B?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+<br />
 
 </div>
 
 ---
 
-## 📌 Overview
+## ✦ What is this?
 
-**ChatSphere** is a full-stack real-time one-to-one messaging platform built using the **MERN Stack** and **Socket.io**. It provides instant messaging, secure authentication, online presence tracking, typing indicators, and a responsive modern user interface.
+**ChatSphere** is a full-stack, real-time messaging application built entirely from scratch — no third-party chat SDKs, no external messaging services. Every line of server code, every socket event, every auth check, and every pixel of UI is yours to own, modify, and deploy.
 
-The application is built entirely from scratch without relying on third-party chat services, making it a complete end-to-end implementation of a real-time communication system.
-
----
-
-## ✨ Features
-
-### 🔐 Authentication & Security
-
-* JWT-based authentication and authorization
-* Secure password hashing using bcrypt
-* Protected routes and session management
-* HTTP-only cookie support
-* Persistent user sessions
-
-### 💬 Real-Time Messaging
-
-* Instant one-to-one messaging using Socket.io
-* Live message delivery
-* Real-time online/offline status
-* Typing indicators
-* Automatic message synchronization
-
-### 👤 User Management
-
-* User registration and login
-* Dynamic user discovery
-* Auto-generated profile avatars
-* Searchable user sidebar
-
-### 🎨 Frontend Experience
-
-* Fully responsive UI
-* Modern dark theme design
-* Protected client-side routing
-* Context API state management
-* Auto-scrolling chat window
-* Toast notifications
+Messages arrive **instantly** via a persistent Socket.io connection. Presence (online/offline) and typing indicators update live for every connected user. The whole thing runs on a dead-simple two-collection MongoDB schema and a single Express server.
 
 ---
 
-## 🛠 Tech Stack
+## ✦ Feature list
 
-| Layer            | Technology          |
-| ---------------- | ------------------- |
-| Frontend         | React 18, Vite      |
-| Backend          | Node.js, Express.js |
-| Database         | MongoDB, Mongoose   |
-| Real-Time        | Socket.io           |
-| Authentication   | JWT, bcryptjs       |
-| State Management | React Context API   |
-| API Client       | Axios               |
-| Styling          | CSS3                |
+| | Feature |
+|---|---|
+| 💬 | **Real-time one-to-one messaging** — messages pushed via Socket.io, no polling |
+| 🟢 | **Live online/offline presence** — green dot updates the moment someone connects or disconnects |
+| ✍️ | **Typing indicators** — "typing..." appears while the other person is writing |
+| 🔐 | **JWT authentication** — httpOnly cookie + Bearer header fallback, bcrypt password hashing |
+| 🔍 | **User search** — filter the sidebar by username instantly |
+| 🖼️ | **Auto-generated avatars** — unique avatar per username via DiceBear, no uploads needed |
+| 📱 | **Responsive layout** — collapses to a clean single-pane mobile view |
+| 🌑 | **Dark theme** — deep ink palette, Fraunces serif wordmark, JetBrains Mono timestamps |
 
 ---
 
-## 🏗 Project Architecture
+## ✦ Tech stack
 
-```text
-                ┌───────────────────┐
-                │    React Client   │
-                │   (Vite + React)  │
-                └─────────┬─────────┘
-                          │
-                   REST APIs + JWT
-                          │
-                ┌─────────▼─────────┐
-                │  Express Server   │
-                │   Node.js API     │
-                └─────────┬─────────┘
-                          │
-                  Socket.io Events
-                          │
-                ┌─────────▼─────────┐
-                │ Socket.io Server  │
-                │ Real-Time Layer   │
-                └─────────┬─────────┘
-                          │
-                ┌─────────▼─────────┐
-                │ MongoDB Database  │
-                │    Mongoose ORM   │
-                └───────────────────┘
+```
+┌─────────────────────────────────────────────────────────┐
+│                                                         │
+│   Browser (React + Vite)                                │
+│   ├── React Router DOM  — client-side routing           │
+│   ├── Axios             — REST calls with JWT header    │
+│   ├── Socket.io-client  — live events channel           │
+│   └── react-hot-toast   — toast notifications           │
+│                         │                               │
+│                    HTTP + WS                            │
+│                         │                               │
+│   Express Server (Node.js)                              │
+│   ├── express           — REST API + route handling     │
+│   ├── socket.io         — WebSocket event bus           │
+│   ├── mongoose          — MongoDB ODM                   │
+│   ├── jsonwebtoken      — sign & verify JWTs            │
+│   ├── bcryptjs          — password hashing              │
+│   ├── cookie-parser     — read auth cookie              │
+│   └── cors / dotenv     — config & cross-origin         │
+│                         │                               │
+│   MongoDB (Atlas or local)                              │
+│   ├── users collection                                  │
+│   └── messages collection                               │
+│                                                         │
+└─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📂 Database Schema
+## ✦ Project structure
 
-### User Schema
-
-```javascript
-{
-    username: String,
-    email: String,
-    password: String,
-    avatar: String,
-    createdAt: Date,
-    updatedAt: Date
-}
 ```
-
-### Message Schema
-
-```javascript
-{
-    senderId: ObjectId,
-    receiverId: ObjectId,
-    message: String,
-    createdAt: Date,
-    updatedAt: Date
-}
-```
-
----
-
-## 🔌 REST API Endpoints
-
-| Method | Endpoint                     | Description       | Auth |
-| ------ | ---------------------------- | ----------------- | ---- |
-| POST   | `/api/auth/register`         | Register new user | ❌    |
-| POST   | `/api/auth/login`            | Login user        | ❌    |
-| POST   | `/api/auth/logout`           | Logout user       | ❌    |
-| GET    | `/api/auth/me`               | Get current user  | ✅    |
-| GET    | `/api/users`                 | Fetch all users   | ✅    |
-| GET    | `/api/messages/:userId`      | Get conversation  | ✅    |
-| POST   | `/api/messages/send/:userId` | Send message      | ✅    |
-
----
-
-## ⚡ Socket.io Events
-
-| Event            | Purpose                    |
-| ---------------- | -------------------------- |
-| `addUser`        | Register online user       |
-| `getOnlineUsers` | Broadcast online users     |
-| `newMessage`     | Deliver real-time messages |
-| `typing`         | Display typing indicator   |
-| `stopTyping`     | Hide typing indicator      |
-| `disconnect`     | Remove offline user        |
-
----
-
-## 📁 Project Structure
-
-```text
-ChatSphere/
+mern-chat-app/
 │
 ├── backend/
+│   ├── config/
+│   │   └── db.js                 # MongoDB connection
 │   ├── controllers/
+│   │   ├── authController.js     # register · login · logout · getMe
+│   │   ├── userController.js     # list all other users
+│   │   └── messageController.js  # send · fetch history + socket emit
 │   ├── middleware/
+│   │   └── auth.js               # JWT protect middleware
 │   ├── models/
+│   │   ├── User.js               # username · email · password · avatar
+│   │   └── Message.js            # senderId · receiverId · message
 │   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── userRoutes.js
+│   │   └── messageRoutes.js
 │   ├── socket/
-│   └── server.js
+│   │   └── socket.js             # presence map · typing events
+│   ├── server.js                 # entry point — Express + Socket.io
+│   ├── .env.example
+│   └── package.json
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
+│   │   ├── api/
+│   │   │   └── axios.js          # base URL + auth interceptor
 │   │   ├── context/
+│   │   │   ├── AuthContext.jsx   # auth state + register/login/logout
+│   │   │   └── SocketContext.jsx # socket connection + online users
+│   │   ├── components/
+│   │   │   ├── Sidebar.jsx       # user list + search + logout
+│   │   │   ├── ChatWindow.jsx    # message history + typing indicator
+│   │   │   ├── MessageInput.jsx  # send box + typing emit
+│   │   │   ├── UserCard.jsx      # avatar · name · presence dot
+│   │   │   └── ProtectedRoute.jsx
 │   │   ├── pages/
-│   │   ├── hooks/
-│   │   └── utils/
-│   │
-│   └── vite.config.js
+│   │   │   ├── Login.jsx
+│   │   │   ├── Register.jsx
+│   │   │   └── Chat.jsx
+│   │   ├── utils/
+│   │   │   └── formatTime.js
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css             # full dark design system
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── .env.example
+│   └── package.json
 │
+├── DEPLOYMENT.md
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-## 🔐 Authentication Flow
+## ✦ API reference
 
-```text
-User Login/Register
-          │
-          ▼
-Password Hashing (bcrypt)
-          │
-          ▼
-JWT Generation
-          │
-          ▼
-Store JWT (LocalStorage + HttpOnly Cookie)
-          │
-          ▼
-Protected API Requests
-          │
-          ▼
-Socket Connection Established
-          │
-          ▼
-Real-Time Communication
+### Auth — `/api/auth`
+
+| Method | Route | Body | Auth | Returns |
+|---|---|---|---|---|
+| `POST` | `/register` | `{ username, email, password }` | ✗ | user object + JWT |
+| `POST` | `/login` | `{ email, password }` | ✗ | user object + JWT |
+| `POST` | `/logout` | — | ✗ | success message |
+| `GET` | `/me` | — | ✔ | logged-in user profile |
+
+### Users — `/api/users`
+
+| Method | Route | Auth | Returns |
+|---|---|---|---|
+| `GET` | `/` | ✔ | All users except yourself |
+
+### Messages — `/api/messages`
+
+| Method | Route | Auth | Returns |
+|---|---|---|---|
+| `GET` | `/:userId` | ✔ | Conversation history with that user, sorted oldest → newest |
+| `POST` | `/send/:userId` | ✔ | Saves message to DB + emits `newMessage` socket event to recipient |
+
+---
+
+## ✦ Socket.io events
+
+```
+CLIENT                          SERVER                         RECIPIENT
+  │                               │                               │
+  │──── addUser(userId) ─────────▶│                               │
+  │◀─── getOnlineUsers([...]) ────│──── getOnlineUsers([...]) ───▶│
+  │                               │                               │
+  │──── typing({receiverId}) ────▶│──── typing({senderId}) ──────▶│
+  │──── stopTyping({receiverId}) ─▶│──── stopTyping({senderId}) ──▶│
+  │                               │                               │
+  │  [POST /api/messages/send]    │                               │
+  │──────────────────────────────▶│──── newMessage({...}) ───────▶│
+  │                               │                               │
+  │──── disconnect ──────────────▶│                               │
+  │◀─── getOnlineUsers([...]) ────│──── getOnlineUsers([...]) ───▶│
 ```
 
 ---
 
-## 🚀 Installation
+## ✦ Getting started (local)
 
-### Clone Repository
+### Prerequisites
+
+- **Node.js 18+** — verify with `node -v`
+- **MongoDB** — local install, or a free [Atlas](https://www.mongodb.com/cloud/atlas) cluster
+
+### 1. Clone
 
 ```bash
-git clone https://github.com/yourusername/ChatSphere.git
-cd ChatSphere
+git clone https://github.com/YOUR_USERNAME/mern-chat-app.git
+cd mern-chat-app
 ```
 
-### Backend Setup
+### 2. Backend
 
 ```bash
 cd backend
 npm install
-npm run dev
+cp .env.example .env
 ```
 
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## ⚙️ Environment Variables
-
-Create a `.env` file inside the backend folder:
+Edit `.env`:
 
 ```env
 PORT=5000
-
-MONGO_URI=your_mongodb_connection_string
-
-JWT_SECRET=your_jwt_secret
-
+MONGO_URI=mongodb://localhost:27017/mern-chat-app
+JWT_SECRET=your_super_secret_key_here
 CLIENT_URL=http://localhost:5173
+NODE_ENV=development
+```
+
+```bash
+npm run dev
+# Server running on http://localhost:5000
+```
+
+### 3. Frontend
+
+```bash
+# new terminal
+cd frontend
+npm install
+cp .env.example .env
+```
+
+`.env` defaults are already correct for local dev:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+```bash
+npm run dev
+# App running on http://localhost:5173
+```
+
+### 4. Test
+
+Open `http://localhost:5173` — register two accounts in two separate browser windows (use incognito for the second), click each other's name, and chat live.
+
+---
+
+## ✦ Deployment
+
+Full step-by-step instructions live in [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+**Short version:**
+
+| Piece | Host | Notes |
+|---|---|---|
+| Database | [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) | Free M0 cluster |
+| Backend | [Render](https://render.com) | Supports persistent WebSockets |
+| Frontend | [Vercel](https://vercel.com) | Instant Vite deploy |
+
+> ⚠️ **Do not deploy the backend to Vercel.** Vercel's serverless functions time out — Socket.io requires a long-lived persistent connection. Use Render, Railway, or Fly.io.
+
+**Environment variables to update for production:**
+
+```
+# backend (.env on Render)
+MONGO_URI=mongodb+srv://...atlas connection string...
+JWT_SECRET=your_secret
+CLIENT_URL=https://your-app.vercel.app
+NODE_ENV=production
+
+# frontend (.env on Vercel)
+VITE_API_URL=https://your-backend.onrender.com/api
+VITE_SOCKET_URL=https://your-backend.onrender.com
 ```
 
 ---
 
-## 🎯 Key Highlights
+## ✦ How auth works
 
-✅ Real-Time Messaging
-✅ Socket.io Integration
-✅ JWT Authentication
-✅ bcrypt Password Security
-✅ MongoDB + Mongoose
-✅ RESTful API Architecture
-✅ Responsive React Frontend
-✅ Online Presence Tracking
-✅ Typing Indicators
-✅ Protected Routes
-✅ Context API State Management
-
----
-
-## 📈 Future Enhancements
-
-* Image/File Sharing
-* Group Chats
-* Read Receipts
-* Message Reactions
-* Voice Messages
-* Video Calling
-* Push Notifications
-* Message Encryption
-* User Profile Customization
+```
+Register/Login
+     │
+     ▼
+Backend hashes password with bcrypt (salt rounds: 10)
+     │
+     ▼
+JWT signed with JWT_SECRET (expires: 30 days)
+     │
+     ├──▶ Set as httpOnly cookie (secure + sameSite=None in production)
+     └──▶ Returned in JSON response body
+              │
+              ▼
+         Frontend stores JWT in localStorage
+              │
+              ▼
+         Axios interceptor attaches it as
+         Authorization: Bearer <token> on every request
+              │
+              ▼
+         Backend `protect` middleware verifies it
+         and attaches req.user to the request
+```
 
 ---
 
-## 👨‍💻 Author
+## ✦ Common issues
 
-**Huzaifa Khan**
+| Problem | Fix |
+|---|---|
+| `MongooseServerSelectionError` | MongoDB isn't running, or `MONGO_URI` is wrong. Start `mongod` locally, or check your Atlas string and that your IP is allow-listed. |
+| Messages not appearing in real time | Make sure both users are logged in. Check browser console for Socket.io errors. Ensure `VITE_SOCKET_URL` points at the correct backend. |
+| CORS errors in the browser | `CLIENT_URL` in the backend env must exactly match the frontend's URL — no trailing slash. |
+| Login doesn't persist on Render deploy | Check that `NODE_ENV=production` is set — this switches the cookie to `sameSite: none` + `secure: true` which is required cross-domain. |
+| `EADDRINUSE` on port 5000 or 5173 | Something else is using that port. Kill it or change `PORT` in `.env` and update `VITE_API_URL` to match. |
 
-* Full Stack Developer
-* MERN Stack Enthusiast
-* Real-Time Systems Developer
+---
+
+## ✦ License
+
+MIT — do whatever you want with it.
 
 ---
 
 <div align="center">
 
-### ⭐ If you like this project, consider giving it a star!
+Built with the MERN stack · Socket.io · JWT · Love
 
-**Built with ❤️ using MERN Stack + Socket.io**
+⭐ Star this repo if it helped you
 
 </div>
